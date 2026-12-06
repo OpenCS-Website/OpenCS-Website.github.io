@@ -3,13 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>OpenCS 社区</title>
+    <title>Frxcode Web</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
     <style>
         :root {
             --primary -blue: #0068b5;
             --dark-gray: #333;
-            --light-gray: #f5f5f5;
+            --light-gray: rgb(250, 251, 255);
         }
         * {
             box-sizing: border-box;
@@ -22,13 +22,27 @@
         }
         /* 导航栏样式 */
         .navbar {
-            background: white;
+            color: white;
+            background: transparent;
+            box-shadow: none;
+            backdrop-filter: none;
             padding: 1rem 5%;
-            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin: 5px auto;
+            border-radius: 1145px;
             position: fixed;
             width: 100%;
+            left: 50%;
+            transform: translateX(-50%);
             top: 0;
             z-index: 1000;
+            transition: width ease 250ms, background ease 250ms, box-shadow ease 250ms, backdrop-filter ease 250ms, color ease 250ms;
+        }
+        .navbar.is-scrolled {
+            width: 90%;
+            background: color-mix(in srgb, var(--light-gray) 75%, transparent);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            backdrop-filter: blur(8px);
+            color: black;
         }
         .nav-content {
             display: flex;
@@ -149,10 +163,10 @@
     </style>
 </head>
 <body>
-    <nav class="navbar">
+    <nav id="navbar" class="navbar">
         <div class="nav-content">
             <div class="nav-links">
-                    <a href="">OpenCS      |</a>
+                    <a href="">OpenCS</a>
                     <a href="">OpenCS 社区开发计划</a>
                     <a href="#OpenCS 镜像站">OpenCS 镜像站</a>
                     <a href="">Store</a>
@@ -205,5 +219,11 @@
 </section>
         <p>Copyright© Frxcode.Inc/OpenCS Commuity 2026，All rights reserved.</p>
     </footer>
+    <script>
+const nav = document.querySelector('#navbar');
+window.addEventListener('scroll', () => {
+    nav.classList.toggle('is-scrolled', window.scrollY > 32);
+}, {passive: true});
+    </script>
 </body>
 </html>
